@@ -21,8 +21,8 @@
   color-scheme: light;
   --ink: #243044; --ink-muted: #3a4658; --text-muted: #5c6670;
   --text-primary: #243044; --text-secondary: #3a4658;
-  --plane: #fff; --surface-1: #fff; --surface-2: #f4f3ef; --surface-pearl: #fff;
-  --hairline: #ddd6c8; --border: #ddd6c8; --gridline: #ebe6da; --baseline: #ddd6c8;
+  --plane: #fff; --surface-1: #fff; --surface-2: #f4f5f7; --surface-pearl: #fff;
+  --hairline: #d9dce2; --border: #d9dce2; --gridline: #e9ebef; --baseline: #d9dce2;
   --accent: #c45c48; --accent-focus: #5e4a2a;
   --navy: #5e4a2a; --navy-2: #73603a; --gold: #e0a84a; --gold-strong: #ebba62;
   --on-navy: #f4f2eb; --on-navy-muted: #e2d8c4; --sage: #3f5340; --on-dark: #f4f2eb;
@@ -152,6 +152,26 @@ header.page-head .tagline a:hover { color: var(--gold); }
   .section-title { font-size: 1.3rem; }
 }
 
+/* 조회 조건 접기 — 조건 줄과 검색창을 한 구역으로 묶어 기본은 접어 둔다. 걸린 조건은 제목 옆에 요약으로 보인다. */
+details.query-fold { margin: 0 0 14px; border: var(--bw) solid var(--hairline); border-radius: var(--r-box); background: var(--surface-1); }
+details.query-fold > summary { list-style: none; cursor: pointer; padding: 10px 14px; display: flex; gap: 10px; align-items: baseline;
+  font-size: var(--t-sm); font-weight: 700; color: var(--ink); }
+details.query-fold > summary::-webkit-details-marker { display: none; }
+details.query-fold > summary::before, summary.tri::before { content: ""; flex: 0 0 auto; align-self: center; width: 0; height: 0;
+  border-left: 6px solid var(--text-muted); border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; transition: transform .12s; }
+details.query-fold[open] > summary::before, details[open] > summary.tri::before { transform: rotate(90deg); }
+details.query-fold > summary .qf-state { font-weight: 500; color: var(--text-muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+details.query-fold > summary .qf-state.on { color: var(--navy); font-weight: 650; }
+details.query-fold > .qf-body { padding: 4px 14px 12px; border-top: 1px solid var(--gridline); }
+/* 연도별 접기(라이브러리·연구 목록): 올해만 펼치고 지난 해는 "2025년 1,293" 한 줄. 안에는 달별 묶음이 그대로 들어간다 */
+details.year-fold { border-top: var(--bw) solid var(--hairline); }
+details.year-fold:last-of-type { border-bottom: var(--bw) solid var(--hairline); }
+details.year-fold > summary { list-style: none; cursor: pointer; padding: 12px 0; display: flex; gap: 10px; align-items: baseline;
+  font-size: var(--t-xl); font-weight: 700; color: var(--navy); letter-spacing: -0.02em; scroll-margin-top: 56px; }
+details.year-fold > summary::-webkit-details-marker { display: none; }
+details.year-fold > summary .muted { font-size: var(--t-sm); font-weight: 500; color: var(--text-muted); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+details.year-fold > .yf-body { padding: 0 0 14px; }
+
 [hidden] { display: none !important; }
 .kb { background: var(--surface-1); border: 1px solid var(--hairline); border-radius: 16px; padding: 14px 16px 12px; margin: 4px 0 10px; }
 .kb-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
@@ -210,13 +230,6 @@ header.page-head .tagline a:hover { color: var(--gold); }
 .tile.warn { border-color: #ecd3a8; background: #fbf4e8; } .tile.warn .t-s { color: #8a5a18; }
 @media (max-width: 980px) { .tiles { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 640px) { .tiles { grid-template-columns: repeat(2, 1fr); } .tile .t-v { font-size: var(--t-xl); } }
-.urgent { background: var(--surface-1); border: 1px solid var(--hairline); border-left: 4px solid var(--accent); border-radius: 12px; padding: 12px 16px; margin: 0 0 18px; }
-.urgent h2 { font-size: var(--t-md); margin: 0 0 6px; letter-spacing: -0.02em; }
-.urgent h2 .muted { font-weight: 400; color: var(--text-muted); margin-left: 4px; }
-.urgent ol { list-style: none; margin: 0; padding: 0; }
-.urgent li { display: flex; gap: 10px; align-items: baseline; padding: 3px 0; font-size: var(--t-sm); line-height: 1.45; }
-.urgent li a { color: var(--ink); text-decoration: none; }
-.urgent li a:hover { color: var(--accent); text-decoration: underline; }
 .dday { flex: 0 0 auto; font-variant-numeric: tabular-nums; font-weight: 700; font-size: var(--t-xs); border-radius: 6px; padding: 1px 6px; color: var(--text-secondary); border: 1px solid var(--hairline); background: var(--surface-2); }
 .dday.hot { color: #fff; background: var(--accent); border-color: var(--accent); }
 .dday.warm { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--hairline)); background: color-mix(in srgb, var(--accent) 8%, var(--surface-1)); }
@@ -285,8 +298,6 @@ button.filter-chip[data-f].active { background: color-mix(in srgb, var(--topic) 
 .kb-main { border: var(--bw) solid var(--hairline); border-radius: var(--r-box); background: transparent; padding: 14px 16px; }
 .kb-main h3 { font-size: var(--t-md); } .kb-subt, .kb-meta, .kb-btns a { font-size: var(--t-sm); } .kb-tag { font-size: var(--t-xs); }
 .kb-list li { font-size: var(--t-md); } .kb-list .d, .kb-list .subt { font-size: var(--t-sm); }
-.urgent { border: var(--bw) solid var(--hairline); border-radius: var(--r-box); padding: 16px 20px; }
-.urgent h2 { font-size: var(--t-md); } .urgent li { font-size: var(--t-md); }
 .sum-label, .filter-label, .result-line, .result-line button { font-size: var(--t-sm); }
 .sumline button { font-size: var(--t-sm); border-width: var(--bw); }
 .tabs { border-bottom-width: var(--bw); }
@@ -313,7 +324,7 @@ button.filter-chip, button.filter-more { font-size: var(--t-xs); border-width: v
 </head>
 <body>
 <div class="viz-root">
-<nav class="global-nav" aria-label="사이트"><div class="global-nav-inner"><div class="global-nav-left"><a href="https://songkyungho.github.io/ai-safety-digest/" target="_blank" rel="noopener noreferrer">AI 안전 다이제스트</a><a href="https://songkyungho.github.io/ai-safety-library/" target="_blank" rel="noopener noreferrer">AI 안전 라이브러리</a><a href="https://songkyungho.github.io/ai-safety-research/" target="_blank" rel="noopener noreferrer">AI 안전 연구</a><a href="https://songkyungho.github.io/ai-safety-glossary/" target="_blank" rel="noopener noreferrer">AI 안전 용어집</a><a class="nav-current" href="../index.html">AI 안전 알림판</a><a href="https://songkyungho.github.io/ai-safety-videos/" target="_blank" rel="noopener noreferrer">AI 안전 영상 아카이브</a></div><div class="global-nav-right"><a href="../kaisi.html">연구소 행사</a><a href="../about.html">소개</a><span class="nav-current">업데이트</span></div></div></nav>
+<nav class="global-nav" aria-label="사이트"><div class="global-nav-inner"><div class="global-nav-left"><a href="https://songkyungho.github.io/ai-safety-digest/" target="_blank" rel="noopener noreferrer">AI 안전 다이제스트</a><a href="https://songkyungho.github.io/ai-safety-library/" target="_blank" rel="noopener noreferrer">AI 안전 라이브러리</a><a href="https://songkyungho.github.io/ai-safety-research/" target="_blank" rel="noopener noreferrer">AI 안전 연구</a><a href="https://songkyungho.github.io/ai-safety-glossary/" target="_blank" rel="noopener noreferrer">AI 안전 용어집</a><a class="nav-current" href="../index.html">AI 안전 알림판</a><a href="https://songkyungho.github.io/ai-safety-videos/" target="_blank" rel="noopener noreferrer">AI 안전 영상 아카이브</a><a href="https://songkyungho.github.io/ai-safety-translations/" target="_blank" rel="noopener noreferrer">AI 안전 번역</a></div><div class="global-nav-right"><a href="../kaisi.html">연구소 행사</a><a href="../about.html">소개</a><span class="nav-current">업데이트</span></div></div></nav>
 <header class="page-head"><div class="page-head-inner"><h1>업데이트</h1><p class="tagline"><span class="head-links"><a href="../index.html">전체 목록</a> · <a href="../about.html">소개</a></span></p></div></header>
 <main class="wrap">
 <div class="prose"><h2>2026-10-29 · 인공지능안전연구소 행사</h2><ul><li>첫 화면 맨 위에 인공지능안전연구소 행사 배너를 두었습니다. 다가오는 행사(없으면 가장 최근 행사)를 크게, 최근 행사 4개를 옆에 보여 주고 자료집이 있으면 바로 열 수 있습니다.</li><li>지난 행사까지 연도별로 모은 &#x27;연구소 행사&#x27; 페이지를 더했습니다. 연구소 홈페이지 소식 게시판의 안내·개최 결과·자료집 글을 행사별로 묶습니다.</li><li>다섯 칸 요약(이번 주 마감·열린 펀딩·국내 공고·학회·최근 7일)은 배너 아래 한 줄로 줄였습니다.</li></ul><h2>2026-10-06 · 국가R&amp;D 과제 수행기관</h2><ul><li>공공 AI 도입 현황에 &#x27;누가 수행하나&#x27;를 더했습니다: NTIS 국가R&amp;D 과제검색에서 과제명에 AI 관련어가 있는 과제의 수행기관·부처·사업·정부연구비를 모아, 상위 수행기관과 안전·신뢰 관련 과제 목록을 보여 줍니다(주 1회 갱신, 연구자 이름은 싣지 않음).</li><li>&#x27;누가 수주하나&#x27; 표에 국가R&amp;D 열을 더했습니다: 수주 업체가 최근 3년에 수행한 국가R&amp;D 과제 수와 정부연구비(NTIS 수행기관 현황, 기관 프로필로 연결).</li></ul><h2>2026-10-05 · 시리즈 공통 주제</h2><ul><li>분야 표시를 AI 안전 다이제스트·라이브러리와 같은 공통 주제(이모지·리본 색)로 바꿨습니다. 주제 필터, 카드 리본, 공공 AI 도입 현황의 주제 그림·표에 적용했습니다.</li></ul><h2>2026-10-05 · 공공 AI 도입 현황 그래프 다양화</h2><ul><li>월별 계획 금액(선 그래프), 연도별 안전·신뢰 비중(미터), 기관 유형(도넛), 사업 유형 겹침(벤 다이어그램), 안전 분야(트리맵)로 바꿨습니다.</li></ul><h2>2026-10-05 · 연구 지원 공모 보강</h2><ul><li>UK AISI·CIFAR(캐나다 AISI)·ARIA·Frontier Model Forum·Foresight·싱가포르 DTC의 공모와, Anthropic·OpenAI·Google DeepMind의 그랜트·펠로십 공지를 펀딩 탭에 더했습니다.</li></ul><h2>2026-10-04 · 주요 국제 일정</h2><ul><li>행사 탭에 &#x27;주요 국제 일정&#x27;을 더했습니다: AI 정상회의, 유엔 AI 거버넌스 글로벌 대화, G7·G20·APEC, OECD, ITU, REAIM, EU AI법·인공지능기본법 시행 시점 등(공식 확인되지 않은 일정은 &#x27;일정 추정&#x27;).</li><li>Digital Watch의 정부 간 디지털·AI 정책 행사 일정도 함께 보여 줍니다(행사명·날짜·장소만).</li><li>주소를 songkyungho.github.io/ai-safety-board로 옮기고, 요약·장소·태그를 모두 한국어로 바꿨습니다. 상단에 핵심 정보 다섯 칸을 넣었습니다.</li></ul><h2>2026-10-04 · AI 안전 알림판으로</h2><ul><li>이름을 &#x27;AI 안전 알림판&#x27;으로 바꿨습니다.</li><li>학회 탭을 추가했습니다: AI·AI 안전 관련 국제 학회와 국내 학회의 접수 일정.</li><li>인공지능안전연구소(ETRI 공개채용)와 지방공공기관 채용을 함께 모읍니다.</li><li>공공 AI 도입 현황에 &#x27;누가 수주하나&#x27;(계약·낙찰 상위 업체, 안전·신뢰 관련 수주)를 추가하고, 안전·신뢰 관련 사업을 다른 색으로 구분했습니다.</li><li>RSS·JSON·캘린더 피드는 더 제공하지 않습니다.</li></ul><h2>2026-10-04 · 공공 AI 도입 현황</h2><ul><li>나라장터 발주계획(2024~)·사전규격·입찰로 본 한국 공공부문 AI 사업 대시보드를 추가했습니다: 월별 추이, 기관·유형, 안전·신뢰 관련 계획의 비중.</li></ul><h2>2026-10-04 · 처음 공개</h2><ul><li>AI 안전 행사·교육·채용·펀딩(AISafety.com, EA Opportunities, 연구소 채용 페이지)과 국내 AI 안전 관련 공고(나라장터·기관 게시판·ALIO)를 마감일 순으로 모았습니다.</li><li>마감 임박(7일) 목록, 분야(위험 R·거버넌스 G)·참여(한국·온라인·아시아) 필터, 검색을 넣었습니다.</li><li>RSS·JSON·마감 캘린더(ICS) 피드를 엽니다.</li></ul></div>
