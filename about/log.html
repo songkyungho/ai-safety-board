@@ -48,7 +48,7 @@ a:hover { color: var(--accent); }
 .viz-root { min-height: 100vh; background: var(--plane); color: var(--ink); overflow-x: clip; }
 .global-nav {
   position: sticky; top: 0; z-index: 40;
-  background: var(--navy); color: var(--on-navy); height: 40px;
+  background: var(--surface-1); color: var(--ink); height: 40px;
   overflow-x: auto; -webkit-overflow-scrolling: touch;
 }
 .global-nav-inner {
@@ -60,12 +60,19 @@ a:hover { color: var(--accent); }
 .global-nav-left, .global-nav-right {
   display: flex; align-items: center; gap: 16px; flex-shrink: 0;
 }
-.global-nav a, .global-nav .nav-current {
-  color: var(--on-navy); text-decoration: none; white-space: nowrap;
-}
-.global-nav a { opacity: 0.78; }
-.global-nav a:hover { opacity: 1; color: var(--gold); }
-.global-nav .nav-current { opacity: 1; font-weight: 650; }
+.global-nav a, .global-nav .nav-current { text-decoration: none; white-space: nowrap; }
+/* 왼쪽(시리즈 메뉴): 흰 바탕 위에 항목마다 그 사이트 색으로 채운 알약, 지금 항목만 테두리 두른 흰 알약 */
+.global-nav-left { gap: 6px; }
+.global-nav-left a, .global-nav-left .nav-current { padding: 3px 11px; border-radius: 999px; line-height: 1.5; }
+.global-nav-left a { background: var(--pill, var(--navy)); color: var(--on-navy); }
+.global-nav-left a:hover { color: var(--on-navy); filter: brightness(1.25); }
+.global-nav-left .nav-current, .global-nav-left a.nav-current, .global-nav-left a.nav-current:hover {
+  background: var(--surface-1); color: var(--ink); font-weight: 650; filter: none;
+  box-shadow: inset 0 0 0 var(--bw) var(--ink); }
+/* 오른쪽(이 사이트의 쪽들): 글자만 */
+.global-nav-right a { color: var(--text-muted); }
+.global-nav-right a:hover { color: var(--accent); }
+.global-nav-right .nav-current { color: var(--ink); font-weight: 650; }
 header.page-head {
   background: linear-gradient(165deg, var(--navy) 0%, var(--navy-2) 100%);
   color: var(--on-navy);
@@ -324,7 +331,7 @@ button.filter-chip, button.filter-more { font-size: var(--t-xs); border-width: v
 </head>
 <body>
 <div class="viz-root">
-<nav class="global-nav" aria-label="사이트"><div class="global-nav-inner"><div class="global-nav-left"><a href="https://songkyungho.github.io/ai-safety-digest/" target="_blank" rel="noopener noreferrer">AI 안전 다이제스트</a><a href="https://songkyungho.github.io/ai-safety-library/" target="_blank" rel="noopener noreferrer">AI 안전 라이브러리</a><a href="https://songkyungho.github.io/ai-safety-research/" target="_blank" rel="noopener noreferrer">AI 안전 연구</a><a href="https://songkyungho.github.io/ai-safety-glossary/" target="_blank" rel="noopener noreferrer">AI 안전 용어집</a><a class="nav-current" href="../index.html">AI 안전 알림판</a><a href="https://songkyungho.github.io/ai-safety-videos/" target="_blank" rel="noopener noreferrer">AI 안전 영상 아카이브</a><a href="https://songkyungho.github.io/ai-safety-translations/" target="_blank" rel="noopener noreferrer">AI 안전 번역</a></div><div class="global-nav-right"><a href="../kaisi.html">연구소 행사</a><a href="../about.html">소개</a><span class="nav-current">업데이트</span></div></div></nav>
+<nav class="global-nav" aria-label="사이트"><div class="global-nav-inner"><div class="global-nav-left"><a href="https://songkyungho.github.io/ai-safety-digest/" target="_blank" rel="noopener noreferrer" title="AI 안전 다이제스트" style="--pill:#2b2e3a">다이제스트</a><a href="https://songkyungho.github.io/ai-safety-digest/archive.html" target="_blank" rel="noopener noreferrer" title="AI 안전 다이제스트" style="--pill:#474284">뉴스</a><a href="https://songkyungho.github.io/ai-safety-videos/" target="_blank" rel="noopener noreferrer" title="AI 안전 영상 아카이브" style="--pill:#6a3030">영상</a><a href="https://songkyungho.github.io/ai-safety-library/" target="_blank" rel="noopener noreferrer" title="AI 안전 라이브러리" style="--pill:#3a5270">법·정책</a><a href="https://songkyungho.github.io/ai-safety-research/" target="_blank" rel="noopener noreferrer" title="AI 안전 연구" style="--pill:#5a3550">연구</a><a class="nav-current" href="../index.html">공고</a><a href="https://songkyungho.github.io/ai-safety-translations/" target="_blank" rel="noopener noreferrer" title="AI 안전 번역" style="--pill:#2f4f6b">번역</a><a href="https://songkyungho.github.io/ai-safety-glossary/" target="_blank" rel="noopener noreferrer" title="AI 안전 용어집" style="--pill:#2f5951">용어</a></div><div class="global-nav-right"><a href="../kaisi.html">연구소 행사</a><a href="../about.html">소개</a><span class="nav-current">업데이트</span></div></div></nav>
 <header class="page-head"><div class="page-head-inner"><h1>업데이트</h1><p class="tagline"><span class="head-links"><a href="../index.html">전체 목록</a> · <a href="../about.html">소개</a></span></p></div></header>
 <main class="wrap">
 <div class="prose"><h2>2026-10-29 · 인공지능안전연구소 행사</h2><ul><li>첫 화면 맨 위에 인공지능안전연구소 행사 배너를 두었습니다. 다가오는 행사(없으면 가장 최근 행사)를 크게, 최근 행사 4개를 옆에 보여 주고 자료집이 있으면 바로 열 수 있습니다.</li><li>지난 행사까지 연도별로 모은 &#x27;연구소 행사&#x27; 페이지를 더했습니다. 연구소 홈페이지 소식 게시판의 안내·개최 결과·자료집 글을 행사별로 묶습니다.</li><li>다섯 칸 요약(이번 주 마감·열린 펀딩·국내 공고·학회·최근 7일)은 배너 아래 한 줄로 줄였습니다.</li></ul><h2>2026-10-06 · 국가R&amp;D 과제 수행기관</h2><ul><li>공공 AI 도입 현황에 &#x27;누가 수행하나&#x27;를 더했습니다: NTIS 국가R&amp;D 과제검색에서 과제명에 AI 관련어가 있는 과제의 수행기관·부처·사업·정부연구비를 모아, 상위 수행기관과 안전·신뢰 관련 과제 목록을 보여 줍니다(주 1회 갱신, 연구자 이름은 싣지 않음).</li><li>&#x27;누가 수주하나&#x27; 표에 국가R&amp;D 열을 더했습니다: 수주 업체가 최근 3년에 수행한 국가R&amp;D 과제 수와 정부연구비(NTIS 수행기관 현황, 기관 프로필로 연결).</li></ul><h2>2026-10-05 · 시리즈 공통 주제</h2><ul><li>분야 표시를 AI 안전 다이제스트·라이브러리와 같은 공통 주제(이모지·리본 색)로 바꿨습니다. 주제 필터, 카드 리본, 공공 AI 도입 현황의 주제 그림·표에 적용했습니다.</li></ul><h2>2026-10-05 · 공공 AI 도입 현황 그래프 다양화</h2><ul><li>월별 계획 금액(선 그래프), 연도별 안전·신뢰 비중(미터), 기관 유형(도넛), 사업 유형 겹침(벤 다이어그램), 안전 분야(트리맵)로 바꿨습니다.</li></ul><h2>2026-10-05 · 연구 지원 공모 보강</h2><ul><li>UK AISI·CIFAR(캐나다 AISI)·ARIA·Frontier Model Forum·Foresight·싱가포르 DTC의 공모와, Anthropic·OpenAI·Google DeepMind의 그랜트·펠로십 공지를 펀딩 탭에 더했습니다.</li></ul><h2>2026-10-04 · 주요 국제 일정</h2><ul><li>행사 탭에 &#x27;주요 국제 일정&#x27;을 더했습니다: AI 정상회의, 유엔 AI 거버넌스 글로벌 대화, G7·G20·APEC, OECD, ITU, REAIM, EU AI법·인공지능기본법 시행 시점 등(공식 확인되지 않은 일정은 &#x27;일정 추정&#x27;).</li><li>Digital Watch의 정부 간 디지털·AI 정책 행사 일정도 함께 보여 줍니다(행사명·날짜·장소만).</li><li>주소를 songkyungho.github.io/ai-safety-board로 옮기고, 요약·장소·태그를 모두 한국어로 바꿨습니다. 상단에 핵심 정보 다섯 칸을 넣었습니다.</li></ul><h2>2026-10-04 · AI 안전 알림판으로</h2><ul><li>이름을 &#x27;AI 안전 알림판&#x27;으로 바꿨습니다.</li><li>학회 탭을 추가했습니다: AI·AI 안전 관련 국제 학회와 국내 학회의 접수 일정.</li><li>인공지능안전연구소(ETRI 공개채용)와 지방공공기관 채용을 함께 모읍니다.</li><li>공공 AI 도입 현황에 &#x27;누가 수주하나&#x27;(계약·낙찰 상위 업체, 안전·신뢰 관련 수주)를 추가하고, 안전·신뢰 관련 사업을 다른 색으로 구분했습니다.</li><li>RSS·JSON·캘린더 피드는 더 제공하지 않습니다.</li></ul><h2>2026-10-04 · 공공 AI 도입 현황</h2><ul><li>나라장터 발주계획(2024~)·사전규격·입찰로 본 한국 공공부문 AI 사업 대시보드를 추가했습니다: 월별 추이, 기관·유형, 안전·신뢰 관련 계획의 비중.</li></ul><h2>2026-10-04 · 처음 공개</h2><ul><li>AI 안전 행사·교육·채용·펀딩(AISafety.com, EA Opportunities, 연구소 채용 페이지)과 국내 AI 안전 관련 공고(나라장터·기관 게시판·ALIO)를 마감일 순으로 모았습니다.</li><li>마감 임박(7일) 목록, 분야(위험 R·거버넌스 G)·참여(한국·온라인·아시아) 필터, 검색을 넣었습니다.</li><li>RSS·JSON·마감 캘린더(ICS) 피드를 엽니다.</li></ul></div>

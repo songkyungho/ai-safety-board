@@ -48,7 +48,7 @@ a:hover { color: var(--accent); }
 .viz-root { min-height: 100vh; background: var(--plane); color: var(--ink); overflow-x: clip; }
 .global-nav {
   position: sticky; top: 0; z-index: 40;
-  background: var(--navy); color: var(--on-navy); height: 40px;
+  background: var(--surface-1); color: var(--ink); height: 40px;
   overflow-x: auto; -webkit-overflow-scrolling: touch;
 }
 .global-nav-inner {
@@ -60,12 +60,19 @@ a:hover { color: var(--accent); }
 .global-nav-left, .global-nav-right {
   display: flex; align-items: center; gap: 16px; flex-shrink: 0;
 }
-.global-nav a, .global-nav .nav-current {
-  color: var(--on-navy); text-decoration: none; white-space: nowrap;
-}
-.global-nav a { opacity: 0.78; }
-.global-nav a:hover { opacity: 1; color: var(--gold); }
-.global-nav .nav-current { opacity: 1; font-weight: 650; }
+.global-nav a, .global-nav .nav-current { text-decoration: none; white-space: nowrap; }
+/* 왼쪽(시리즈 메뉴): 흰 바탕 위에 항목마다 그 사이트 색으로 채운 알약, 지금 항목만 테두리 두른 흰 알약 */
+.global-nav-left { gap: 6px; }
+.global-nav-left a, .global-nav-left .nav-current { padding: 3px 11px; border-radius: 999px; line-height: 1.5; }
+.global-nav-left a { background: var(--pill, var(--navy)); color: var(--on-navy); }
+.global-nav-left a:hover { color: var(--on-navy); filter: brightness(1.25); }
+.global-nav-left .nav-current, .global-nav-left a.nav-current, .global-nav-left a.nav-current:hover {
+  background: var(--surface-1); color: var(--ink); font-weight: 650; filter: none;
+  box-shadow: inset 0 0 0 var(--bw) var(--ink); }
+/* 오른쪽(이 사이트의 쪽들): 글자만 */
+.global-nav-right a { color: var(--text-muted); }
+.global-nav-right a:hover { color: var(--accent); }
+.global-nav-right .nav-current { color: var(--ink); font-weight: 650; }
 header.page-head {
   background: linear-gradient(165deg, var(--navy) 0%, var(--navy-2) 100%);
   color: var(--on-navy);
@@ -324,7 +331,7 @@ button.filter-chip, button.filter-more { font-size: var(--t-xs); border-width: v
 </head>
 <body>
 <div class="viz-root">
-<nav class="global-nav" aria-label="사이트"><div class="global-nav-inner"><div class="global-nav-left"><a href="https://songkyungho.github.io/ai-safety-digest/" target="_blank" rel="noopener noreferrer">AI 안전 다이제스트</a><a href="https://songkyungho.github.io/ai-safety-library/" target="_blank" rel="noopener noreferrer">AI 안전 라이브러리</a><a href="https://songkyungho.github.io/ai-safety-research/" target="_blank" rel="noopener noreferrer">AI 안전 연구</a><a href="https://songkyungho.github.io/ai-safety-glossary/" target="_blank" rel="noopener noreferrer">AI 안전 용어집</a><a class="nav-current" href="index.html">AI 안전 알림판</a><a href="https://songkyungho.github.io/ai-safety-videos/" target="_blank" rel="noopener noreferrer">AI 안전 영상 아카이브</a><a href="https://songkyungho.github.io/ai-safety-translations/" target="_blank" rel="noopener noreferrer">AI 안전 번역</a></div><div class="global-nav-right"><a href="kaisi.html">연구소 행사</a><span class="nav-current">소개</span><a href="about/log.html">업데이트</a></div></div></nav>
+<nav class="global-nav" aria-label="사이트"><div class="global-nav-inner"><div class="global-nav-left"><a href="https://songkyungho.github.io/ai-safety-digest/" target="_blank" rel="noopener noreferrer" title="AI 안전 다이제스트" style="--pill:#2b2e3a">다이제스트</a><a href="https://songkyungho.github.io/ai-safety-digest/archive.html" target="_blank" rel="noopener noreferrer" title="AI 안전 다이제스트" style="--pill:#474284">뉴스</a><a href="https://songkyungho.github.io/ai-safety-videos/" target="_blank" rel="noopener noreferrer" title="AI 안전 영상 아카이브" style="--pill:#6a3030">영상</a><a href="https://songkyungho.github.io/ai-safety-library/" target="_blank" rel="noopener noreferrer" title="AI 안전 라이브러리" style="--pill:#3a5270">법·정책</a><a href="https://songkyungho.github.io/ai-safety-research/" target="_blank" rel="noopener noreferrer" title="AI 안전 연구" style="--pill:#5a3550">연구</a><a class="nav-current" href="index.html">공고</a><a href="https://songkyungho.github.io/ai-safety-translations/" target="_blank" rel="noopener noreferrer" title="AI 안전 번역" style="--pill:#2f4f6b">번역</a><a href="https://songkyungho.github.io/ai-safety-glossary/" target="_blank" rel="noopener noreferrer" title="AI 안전 용어집" style="--pill:#2f5951">용어</a></div><div class="global-nav-right"><a href="kaisi.html">연구소 행사</a><span class="nav-current">소개</span><a href="about/log.html">업데이트</a></div></div></nav>
 <header class="page-head"><div class="page-head-inner"><h1>소개</h1><p class="tagline"><span class="head-links"><a href="index.html">전체 목록</a> · <a href="about/log.html">업데이트</a></span></p></div></header>
 <main class="wrap">
 <div class="prose">
@@ -355,7 +362,7 @@ button.filter-chip, button.filter-more { font-size: var(--t-xs); border-width: v
 <li><b>주제</b>는 AI 안전 다이제스트·라이브러리와 같은 공통 분류(이모지·리본 색)를 씁니다. 제목·요약의 키워드로 붙이고, 국내 공고는 안전 관련어 판정도 함께 반영합니다.</li>
 <li><b>참여</b>는 장소로 나눕니다: 🇰🇷 한국 · 온라인(원격) · 나라별(장소에 적힌 나라·도시로 판정, 여러 곳이면 모두) · 장소 미정.</li>
 </ul>
-<table><tr><th>주제 (시리즈 공통)</th></tr><tr><td><span class="topic-tag" style="--topic:#2f5fb3">윤리·규범</span></td></tr><tr><td><span class="topic-tag" style="--topic:#2f5fb3">법</span></td></tr><tr><td><span class="topic-tag" style="--topic:#2f5fb3">가이드라인</span></td></tr><tr><td><span class="topic-tag" style="--topic:#2f5fb3">표준</span></td></tr><tr><td><span class="topic-tag" style="--topic:#a15c0a">국가안보</span></td></tr><tr><td><span class="topic-tag" style="--topic:#b4283c">사이버안보</span></td></tr><tr><td><span class="topic-tag" style="--topic:#a15c0a">정치</span></td></tr><tr><td><span class="topic-tag" style="--topic:#a15c0a">소버린AI</span></td></tr><tr><td><span class="topic-tag" style="--topic:#a15c0a">의료</span></td></tr><tr><td><span class="topic-tag" style="--topic:#a15c0a">청소년</span></td></tr><tr><td><span class="topic-tag" style="--topic:#2f5fb3">안전연구소</span></td></tr><tr><td><span class="topic-tag" style="--topic:#0f766e">에이전틱AI</span></td></tr><tr><td><span class="topic-tag" style="--topic:#0f766e">피지컬AI</span></td></tr><tr><td><span class="topic-tag" style="--topic:#0f766e">안전기술</span></td></tr><tr><td><span class="topic-tag" style="--topic:#b4283c">재앙적 위험</span></td></tr><tr><td><span class="topic-tag" style="--topic:#b4283c">딥페이크·허위정보</span></td></tr><tr><td><span class="topic-tag" style="--topic:#0f766e">오픈소스·오픈웨이트</span></td></tr><tr><td><span class="topic-tag" style="--topic:#0f766e">프론티어</span></td></tr><tr><td><span class="topic-tag" style="--topic:#b4283c">사건·사고</span></td></tr></table>
+<table><tr><th>주제 (시리즈 공통)</th></tr><tr><td><span class="topic-tag" style="--topic:#2f5fb3">윤리·규범</span></td></tr><tr><td><span class="topic-tag" style="--topic:#2f5fb3">법</span></td></tr><tr><td><span class="topic-tag" style="--topic:#2f5fb3">가이드라인</span></td></tr><tr><td><span class="topic-tag" style="--topic:#2f5fb3">표준</span></td></tr><tr><td><span class="topic-tag" style="--topic:#a15c0a">국가안보</span></td></tr><tr><td><span class="topic-tag" style="--topic:#b4283c">사이버보안</span></td></tr><tr><td><span class="topic-tag" style="--topic:#a15c0a">정치</span></td></tr><tr><td><span class="topic-tag" style="--topic:#a15c0a">소버린AI</span></td></tr><tr><td><span class="topic-tag" style="--topic:#a15c0a">의료</span></td></tr><tr><td><span class="topic-tag" style="--topic:#a15c0a">청소년</span></td></tr><tr><td><span class="topic-tag" style="--topic:#2f5fb3">안전연구소</span></td></tr><tr><td><span class="topic-tag" style="--topic:#0f766e">에이전틱AI</span></td></tr><tr><td><span class="topic-tag" style="--topic:#0f766e">피지컬AI</span></td></tr><tr><td><span class="topic-tag" style="--topic:#6d3fb0">평가·벤치마크</span></td></tr><tr><td><span class="topic-tag" style="--topic:#6d3fb0">안전기술</span></td></tr><tr><td><span class="topic-tag" style="--topic:#b4283c">재앙적 위험</span></td></tr><tr><td><span class="topic-tag" style="--topic:#b4283c">CBRN</span></td></tr><tr><td><span class="topic-tag" style="--topic:#b4283c">유해 콘텐츠·탈옥</span></td></tr><tr><td><span class="topic-tag" style="--topic:#b4283c">딥페이크·허위정보</span></td></tr><tr><td><span class="topic-tag" style="--topic:#b4283c">편향·공정성</span></td></tr><tr><td><span class="topic-tag" style="--topic:#b4283c">프라이버시</span></td></tr><tr><td><span class="topic-tag" style="--topic:#0f766e">오픈소스·오픈웨이트</span></td></tr><tr><td><span class="topic-tag" style="--topic:#0f766e">프론티어</span></td></tr><tr><td><span class="topic-tag" style="--topic:#b4283c">사건·사고</span></td></tr></table>
 <h2>알려진 한계</h2>
 <ul>
 <li>국내 공고는 공고명으로 고르고, 제목이 애매한 AI 공고(정책연구·실태조사·전략 수립 등)는 과업 문서 앞부분을 읽어 한 번 더 확인합니다('과업 문서로 확인' 표시). 제목에 AI가 아예 없는 공고는 빠질 수 있습니다.</li>
@@ -367,7 +374,7 @@ button.filter-chip, button.filter-more { font-size: var(--t-xs); border-width: v
 </ul>
 <h2>데이터 출처 표기</h2>
 <p>AISafety.com에서 온 항목은 CC BY 4.0(출처: AISafety.com)을 따릅니다.</p>
-<p class="result-line">마지막 갱신 2026-12-10 01:31</p>
+<p class="result-line">마지막 갱신 2026-12-11 00:50</p>
 </div>
 </main>
 <footer class="site-footer"><div class="footer-inner">만든 사람: 인공지능안전연구소 <a href="https://songkyungho.github.io" target="_blank" rel="noopener">송경호</a> · 문의/오류제보: <a href="mailto:songkyungho@etri.re.kr">songkyungho@etri.re.kr</a><br>
